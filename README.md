@@ -37,47 +37,75 @@ Aplikasi pemesanan tiket bioskop berbasis web. Pengguna bisa melihat daftar film
 
 ## Teknologi
 
-- TypeScript
-- `<framework / library yang dipakai>`
-- `<database yang dipakai>`
-- `<library pembayaran, kalau ada>`
+- [Laravel](https://laravel.com) sebagai backend
+- [Inertia.js](https://inertiajs.com) sebagai penghubung backend dan frontend
+- [React](https://react.dev) dengan TypeScript untuk antarmuka
+- [Vite](https://vitejs.dev) sebagai bundler
+- [Tailwind CSS](https://tailwindcss.com) untuk styling
+- MySQL sebagai database
+
+## Persyaratan
+
+- PHP 8.2 atau lebih baru
+- Composer
+- Node.js 18 atau lebih baru
+- MySQL
 
 ## Instalasi
 
 ```bash
 git clone https://github.com/ahmadsabili0081/bioskop-ts.git
 cd bioskop-ts
+composer install
 npm install
 ```
 
-Salin file environment lalu isi sesuai kebutuhan:
+Salin file environment, lalu atur koneksi database di `.env`:
 
 ```bash
 cp .env.example .env
+php artisan key:generate
 ```
 
-Jalankan aplikasi:
+Jalankan migrasi dan seeder:
+
+```bash
+php artisan migrate --seed
+```
+
+Jalankan aplikasi di dua terminal:
+
+```bash
+php artisan serve
+```
 
 ```bash
 npm run dev
 ```
 
-Buka `http://localhost:3000` di browser.
+Buka `http://127.0.0.1:8000` di browser.
 
 ## Struktur Folder
 
 ```
 bioskop-ts/
-├── src/
-│   ├── pages/        halaman (beranda, film, kursi, pembayaran)
-│   ├── components/   komponen UI
-│   └── ...
-├── package.json
+├── app/
+│   ├── Http/Controllers/   controller (film, kursi, pembayaran)
+│   └── Models/             model Eloquent
+├── database/
+│   ├── migrations/
+│   └── seeders/
+├── resources/
+│   └── js/
+│       ├── Pages/          halaman Inertia (beranda, film, kursi, pembayaran)
+│       ├── Components/     komponen UI
+│       └── types/          definisi tipe TypeScript
+├── routes/
+│   └── web.php
 └── README.md
 ```
 
 ## Screenshot
-
 
 
 ## Kontribusi
